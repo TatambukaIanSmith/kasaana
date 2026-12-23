@@ -7,6 +7,7 @@ import Image from 'next/image';
 export default function LandingPage() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isLoaded, setIsLoaded] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   useEffect(() => {
     setIsLoaded(true);
@@ -22,6 +23,98 @@ export default function LandingPage() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
+  const megaMenus = {
+    product: {
+      sections: [
+        {
+          title: 'PRODUCT',
+          items: [
+            { name: 'Kasaana Herbal Drink', desc: 'Natural fermented beverage', href: '#product' },
+            { name: 'Ingredients', desc: 'Premium natural herbs', href: '#ingredients' },
+            { name: 'Benefits', desc: 'Health and wellness', href: '#benefits' },
+          ]
+        },
+        {
+          title: 'FEATURES',
+          items: [
+            { name: 'Natural Fermentation', desc: 'Traditional methods', href: '#' },
+            { name: 'Quality Control', desc: 'Rigorous testing', href: '#' },
+            { name: 'Sustainability', desc: 'Eco-friendly practices', href: '#' },
+          ]
+        }
+      ]
+    },
+    story: {
+      sections: [
+        {
+          title: 'ABOUT US',
+          items: [
+            { name: 'Our Story', desc: 'How we started', href: '#story' },
+            { name: 'Mission', desc: 'Our purpose', href: '#' },
+            { name: 'Values', desc: 'What we stand for', href: '#' },
+          ]
+        },
+        {
+          title: 'TEAM',
+          items: [
+            { name: 'Founders', desc: 'Meet the team', href: '#' },
+            { name: 'Careers', desc: 'Join our team', href: '#' },
+          ]
+        }
+      ]
+    },
+    benefits: {
+      sections: [
+        {
+          title: 'HEALTH BENEFITS',
+          items: [
+            { name: 'Natural Energy', desc: 'Sustained vitality from herbs', href: '#benefits' },
+            { name: 'Gut Health', desc: 'Fermented goodness', href: '#' },
+            { name: 'Mental Clarity', desc: 'Zero alcohol, sharp focus', href: '#' },
+          ]
+        },
+        {
+          title: 'LIFESTYLE',
+          items: [
+            { name: 'Authentic Taste', desc: 'Complex natural flavors', href: '#' },
+            { name: 'All Natural', desc: 'No artificial ingredients', href: '#' },
+          ]
+        }
+      ]
+    },
+    retailers: {
+      sections: [
+        {
+          title: 'FOR RETAILERS',
+          items: [
+            { name: 'Become a Retailer', desc: 'Partner with us', href: '#retailers' },
+            { name: 'Wholesale Pricing', desc: 'Volume discounts', href: '#' },
+            { name: 'Support', desc: 'Retailer resources', href: '#' },
+          ]
+        }
+      ]
+    },
+    contact: {
+      sections: [
+        {
+          title: 'GET IN TOUCH',
+          items: [
+            { name: 'Contact Us', desc: 'Send us a message', href: '#contact' },
+            { name: 'Support', desc: 'Get help', href: '#' },
+            { name: 'Sales Inquiry', desc: 'Bulk orders', href: '#' },
+          ]
+        },
+        {
+          title: 'LOCATIONS',
+          items: [
+            { name: 'Find Retailers', desc: 'Store locator', href: '#' },
+            { name: 'Headquarters', desc: 'Visit us', href: '#' },
+          ]
+        }
+      ]
+    }
+  };
+
   return (
     <div className="min-h-screen relative overflow-hidden" style={{ backgroundColor: '#452210' }}>
       {/* Animated Ambilight Background Effects */}
@@ -34,8 +127,8 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-orange-900/5 to-amber-900/5" />
       </div>
 
-      {/* Navigation - Linear Style */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#452210]/80 backdrop-blur-2xl border-b border-orange-900/30">
+      {/* Navigation - GitHub Style with Mega Menu */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#452210]/95 backdrop-blur-2xl border-b border-orange-900/30">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
@@ -48,23 +141,205 @@ export default function LandingPage() {
               <span className="text-lg font-bold text-white">KASAANA</span>
             </div>
 
-            {/* Nav Links - Linear Style */}
+            {/* Nav Links - GitHub Style */}
             <div className="hidden md:flex items-center gap-1">
-              <a href="#product" className="px-4 py-2 text-sm font-medium text-orange-100 hover:text-white hover:bg-white/10 rounded-lg transition-all">
-                Product
-              </a>
-              <a href="#story" className="px-4 py-2 text-sm font-medium text-orange-100 hover:text-white hover:bg-white/10 rounded-lg transition-all">
-                Our Story
-              </a>
+              <div 
+                className="relative group"
+                onMouseEnter={() => setActiveDropdown('product')}
+                onMouseLeave={() => setActiveDropdown(null)}
+              >
+                <button className="px-4 py-2 text-sm font-medium text-orange-100 hover:text-white hover:bg-white/10 rounded-lg transition-all flex items-center gap-1">
+                  Product
+                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                  </svg>
+                </button>
+                
+                {/* Mega Menu Dropdown */}
+                {activeDropdown === 'product' && (
+                  <div className="absolute left-0 top-full mt-1 w-screen max-w-screen-lg -translate-x-1/4 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <div className="bg-[#2a1810] border border-orange-900/30 rounded-2xl shadow-2xl p-8 backdrop-blur-xl">
+                      <div className="grid grid-cols-2 gap-8">
+                        {megaMenus.product.sections.map((section, idx) => (
+                          <div key={idx}>
+                            <h3 className="text-xs font-bold text-orange-400 uppercase tracking-wider mb-4">{section.title}</h3>
+                            <div className="space-y-2">
+                              {section.items.map((item, i) => (
+                                <a 
+                                  key={i}
+                                  href={item.href}
+                                  className="block p-3 rounded-lg hover:bg-white/5 transition-colors group"
+                                >
+                                  <div className="font-semibold text-white group-hover:text-orange-400 transition-colors">{item.name}</div>
+                                  <div className="text-sm text-orange-200/60 mt-0.5">{item.desc}</div>
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div 
+                className="relative group"
+                onMouseEnter={() => setActiveDropdown('story')}
+                onMouseLeave={() => setActiveDropdown(null)}
+              >
+                <button className="px-4 py-2 text-sm font-medium text-orange-100 hover:text-white hover:bg-white/10 rounded-lg transition-all flex items-center gap-1">
+                  Our Story
+                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                  </svg>
+                </button>
+                
+                {activeDropdown === 'story' && (
+                  <div className="absolute left-0 top-full mt-1 w-screen max-w-md -translate-x-1/4 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <div className="bg-[#2a1810] border border-orange-900/30 rounded-2xl shadow-2xl p-8 backdrop-blur-xl">
+                      <div className="grid grid-cols-2 gap-8">
+                        {megaMenus.story.sections.map((section, idx) => (
+                          <div key={idx}>
+                            <h3 className="text-xs font-bold text-orange-400 uppercase tracking-wider mb-4">{section.title}</h3>
+                            <div className="space-y-2">
+                              {section.items.map((item, i) => (
+                                <a 
+                                  key={i}
+                                  href={item.href}
+                                  className="block p-3 rounded-lg hover:bg-white/5 transition-colors group"
+                                >
+                                  <div className="font-semibold text-white group-hover:text-orange-400 transition-colors">{item.name}</div>
+                                  <div className="text-sm text-orange-200/60 mt-0.5">{item.desc}</div>
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <a href="#benefits" className="px-4 py-2 text-sm font-medium text-orange-100 hover:text-white hover:bg-white/10 rounded-lg transition-all">
                 Benefits
               </a>
-              <a href="#retailers" className="px-4 py-2 text-sm font-medium text-orange-100 hover:text-white hover:bg-white/10 rounded-lg transition-all">
-                Retailers
-              </a>
-              <a href="#contact" className="px-4 py-2 text-sm font-medium text-orange-100 hover:text-white hover:bg-white/10 rounded-lg transition-all">
-                Contact
-              </a>
+              
+              <div 
+                className="relative group"
+                onMouseEnter={() => setActiveDropdown('benefits')}
+                onMouseLeave={() => setActiveDropdown(null)}
+              >
+                <button className="px-4 py-2 text-sm font-medium text-orange-100 hover:text-white hover:bg-white/10 rounded-lg transition-all flex items-center gap-1">
+                  Benefits
+                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                  </svg>
+                </button>
+                
+                {activeDropdown === 'benefits' && (
+                  <div className="absolute left-0 top-full mt-1 w-screen max-w-screen-lg -translate-x-1/4 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <div className="bg-[#2a1810] border border-orange-900/30 rounded-2xl shadow-2xl p-8 backdrop-blur-xl">
+                      <div className="grid grid-cols-2 gap-8">
+                        {megaMenus.benefits.sections.map((section, idx) => (
+                          <div key={idx}>
+                            <h3 className="text-xs font-bold text-orange-400 uppercase tracking-wider mb-4">{section.title}</h3>
+                            <div className="space-y-2">
+                              {section.items.map((item, i) => (
+                                <a 
+                                  key={i}
+                                  href={item.href}
+                                  className="block p-3 rounded-lg hover:bg-white/5 transition-colors group"
+                                >
+                                  <div className="font-semibold text-white group-hover:text-orange-400 transition-colors">{item.name}</div>
+                                  <div className="text-sm text-orange-200/60 mt-0.5">{item.desc}</div>
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+              
+              <div 
+                className="relative group"
+                onMouseEnter={() => setActiveDropdown('retailers')}
+                onMouseLeave={() => setActiveDropdown(null)}
+              >
+                <button className="px-4 py-2 text-sm font-medium text-orange-100 hover:text-white hover:bg-white/10 rounded-lg transition-all flex items-center gap-1">
+                  Retailers
+                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                  </svg>
+                </button>
+                
+                {activeDropdown === 'retailers' && (
+                  <div className="absolute left-0 top-full mt-1 w-80 -translate-x-1/4 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <div className="bg-[#2a1810] border border-orange-900/30 rounded-2xl shadow-2xl p-8 backdrop-blur-xl">
+                      {megaMenus.retailers.sections.map((section, idx) => (
+                        <div key={idx}>
+                          <h3 className="text-xs font-bold text-orange-400 uppercase tracking-wider mb-4">{section.title}</h3>
+                          <div className="space-y-2">
+                            {section.items.map((item, i) => (
+                              <a 
+                                key={i}
+                                href={item.href}
+                                className="block p-3 rounded-lg hover:bg-white/5 transition-colors group"
+                              >
+                                <div className="font-semibold text-white group-hover:text-orange-400 transition-colors">{item.name}</div>
+                                <div className="text-sm text-orange-200/60 mt-0.5">{item.desc}</div>
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div 
+                className="relative group"
+                onMouseEnter={() => setActiveDropdown('contact')}
+                onMouseLeave={() => setActiveDropdown(null)}
+              >
+                <button className="px-4 py-2 text-sm font-medium text-orange-100 hover:text-white hover:bg-white/10 rounded-lg transition-all flex items-center gap-1">
+                  Contact
+                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                  </svg>
+                </button>
+                
+                {activeDropdown === 'contact' && (
+                  <div className="absolute left-0 top-full mt-1 w-screen max-w-screen-lg -translate-x-1/2 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <div className="bg-[#2a1810] border border-orange-900/30 rounded-2xl shadow-2xl p-8 backdrop-blur-xl">
+                      <div className="grid grid-cols-2 gap-8">
+                        {megaMenus.contact.sections.map((section, idx) => (
+                          <div key={idx}>
+                            <h3 className="text-xs font-bold text-orange-400 uppercase tracking-wider mb-4">{section.title}</h3>
+                            <div className="space-y-2">
+                              {section.items.map((item, i) => (
+                                <a 
+                                  key={i}
+                                  href={item.href}
+                                  className="block p-3 rounded-lg hover:bg-white/5 transition-colors group"
+                                >
+                                  <div className="font-semibold text-white group-hover:text-orange-400 transition-colors">{item.name}</div>
+                                  <div className="text-sm text-orange-200/60 mt-0.5">{item.desc}</div>
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* CTA Buttons */}

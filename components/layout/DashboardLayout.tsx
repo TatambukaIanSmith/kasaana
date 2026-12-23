@@ -3,13 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
+import { BottomNav } from './BottomNav';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
 }
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
-  // TODO: Get user from session
   const user = {
     name: 'John Doe',
     role: 'Administrator',
@@ -17,15 +17,40 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [currentYear, setCurrentYear] = useState<number>(2024);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
+    
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   const toggleSidebar = () => {
     setIsSidebarOpen((prev) => !prev);
   };
 
+  // Mobile Layout - Full screen with only bottom nav
+  if (isMobile) {
+    return (
+      <div className="flex flex-col h-screen bg-gradient-to-b from-gray-50 to-white overflow-hidden">
+        {/* Sidebar for mobile menu */}
+        <Sidebar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
+        
+        {/* Main Content - Full Screen */}
+        <main className="flex-1 overflow-y-auto pb-20">
+          {children}
+        </main>
+        
+        {/* Bottom Navigation - Only nav on mobile */}
+        <BottomNav onMoreClick={toggleSidebar} />
+      </div>
+    );
+  }
+
+  // Desktop Layout - Normal with header, sidebar, footer
   return (
     <div className="flex h-screen bg-[#f6f5f3] overflow-hidden">
       <Sidebar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />

@@ -17,11 +17,23 @@ export function Header({ user, toggleSidebar }: HeaderProps) {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [currentDate, setCurrentDate] = useState<string>('');
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     setCurrentDate(formatDate(new Date()));
+    
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
+  // Mobile - No header, full screen experience
+  if (isMobile) {
+    return null;
+  }
+
+  // Desktop Header
   return (
     <header className="bg-white/80 backdrop-blur-md border-b border-white/50 sticky top-0 z-40 shadow-lg shadow-neutral-200/50">
       <div className="flex items-center justify-between h-16 px-6">
